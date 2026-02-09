@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Investments</p>
+<ul>
+   {% for myinvestment in myinvestments %}
+   <li>
+       <a> {{ myinvestment.name }}</a>
+      <a> {{ myinvestment.type.name }}</a>
+      <a> {{ myinvestment.actual_price }}</a>
+   </li>
+   {% empty %}
+   <li>No investments have been added yet.</li>
+   {% endfor %}
+</ul>
+<a href="{% url 'finance_app:new_investment' %}">Add a new investment</a>
+{% endblock content %}

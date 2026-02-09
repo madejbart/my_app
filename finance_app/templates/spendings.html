@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Spendings</p>
+<ul>
+   {% for spending in spendings %}
+   <li>
+       <a> {{ spending.spending_name }}</a>
+   </li>
+   {% empty %}
+   <li>No profiles have been added yet.</li>
+   {% endfor %}
+</ul>
+
+{% endblock content %}

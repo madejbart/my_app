@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Body Results</p>
+<ul>
+   {% for bodyresult in bodyresults %}
+   <li>
+       <a> {{ bodyresult.result_name }}</a>
+      <a> {{ bodyresult.inrvalue }}</a>
+   </li>
+   {% empty %}
+   <li>No results have been added yet.</li>
+   {% endfor %}
+</ul>
+<a href="{% url 'finance_app:new_bodyresult' %}">Add a new Body Result</a>
+{% endblock content %}
